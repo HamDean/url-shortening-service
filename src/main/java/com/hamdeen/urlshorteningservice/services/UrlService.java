@@ -16,7 +16,10 @@ public class UrlService {
     private final UrlMapper urlMapper;
 
     public UrlDto shortenUrl(String longUrl) {
-        var shortCode = generateShortUrl(longUrl);
+        var shortCode = "";
+        do {
+            shortCode = generateShortUrl(longUrl);
+        } while (urlRepository.existsByShortCode(shortCode));
 
         var url = new Url();
         url.setUrl(longUrl);
@@ -32,11 +35,11 @@ public class UrlService {
     public String generateShortUrl(String longUrl) {
         final var chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-        String shortCode = "";
+        StringBuilder shortCode = new StringBuilder();
         for (int i = 0; i < 5; i++) {
-            shortCode = shortCode + chars.charAt((int) (Math.random() * chars.length()));
+            shortCode.append(chars.charAt((int) (Math.random() * chars.length())));
         }
 
-        return shortCode;
+        return shortCode.toString();
     }
 }
