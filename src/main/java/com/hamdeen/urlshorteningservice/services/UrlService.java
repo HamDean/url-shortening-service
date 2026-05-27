@@ -16,6 +16,11 @@ public class UrlService {
     private final UrlMapper urlMapper;
 
     public UrlDto shortenUrl(String longUrl) {
+        var existingurl = urlRepository.findByUrl(longUrl).orElse(null);
+        if (existingurl != null) {
+            return urlMapper.toUrlDto(existingurl);
+        }
+
         var shortCode = "";
         do {
             shortCode = generateShortUrl(longUrl);
