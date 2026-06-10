@@ -33,8 +33,15 @@ public class UrlController {
         return urlService.originalUrl(shortCode);
     }
 
+    @DeleteMapping("/{shortCode}")
+    public ResponseEntity<Void> deleteUrl(@PathVariable String shortCode) {
+        urlService.deleteOriginalUrl(shortCode);
+
+        return ResponseEntity.noContent().build();
+    }
+
     @ExceptionHandler(ShortCodeNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleNotFound() {
-        return new ResponseEntity<>(Map.of("error", "Url with given shortcode not found") ,HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(Map.of("error", "short Url was not found") ,HttpStatus.NOT_FOUND);
     }
 }

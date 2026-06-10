@@ -57,4 +57,13 @@ public class UrlService {
 
         return urlMapper.toUrlDto(longUrl);
     }
+
+    public void deleteOriginalUrl(String shortCode) {
+        var longUrl = urlRepository.findByShortCode(shortCode).orElse(null);
+        if (longUrl == null) {
+            throw new ShortCodeNotFoundException();
+        }
+
+        urlRepository.delete(longUrl);
+    }
 }
