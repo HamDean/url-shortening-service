@@ -9,4 +9,6 @@ public interface UrlRepository extends JpaRepository<Url, Long> {
     boolean existsByShortCode(String shortCode);
 
     Optional<Url> findByUrl(String url);
+
+    Optional<Url> findByShortCode(String shortCode);
 }

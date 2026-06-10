@@ -2,6 +2,7 @@ package com.hamdeen.urlshorteningservice.services;
 
 import com.hamdeen.urlshorteningservice.dtos.UrlDto;
 import com.hamdeen.urlshorteningservice.entities.Url;
+import com.hamdeen.urlshorteningservice.exceptions.ShortCodeNotFoundException;
 import com.hamdeen.urlshorteningservice.mappers.UrlMapper;
 import com.hamdeen.urlshorteningservice.repositories.UrlRepository;
 import lombok.AllArgsConstructor;
@@ -46,5 +47,14 @@ public class UrlService {
         }
 
         return shortCode.toString();
+    }
+
+    public UrlDto originalUrl(String shortCode) {
+        var longUrl = urlRepository.findByShortCode(shortCode).orElse(null);
+        if (longUrl == null) {
+            throw new ShortCodeNotFoundException();
+        }
+
+        return urlMapper.toUrlDto(longUrl);
     }
 }
