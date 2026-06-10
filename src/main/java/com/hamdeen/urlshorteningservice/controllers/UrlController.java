@@ -2,11 +2,15 @@ package com.hamdeen.urlshorteningservice.controllers;
 
 import com.hamdeen.urlshorteningservice.dtos.ShortenUrlRequest;
 import com.hamdeen.urlshorteningservice.dtos.UrlDto;
+import com.hamdeen.urlshorteningservice.exceptions.ShortCodeNotFoundException;
 import com.hamdeen.urlshorteningservice.services.UrlService;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
+
+import java.util.Map;
 
 @RestController
 @AllArgsConstructor
@@ -24,9 +28,13 @@ public class UrlController {
         return ResponseEntity.created(uri).body(urlDto);
     }
 
-    // TODO: GET /shorten/{shortCode}
     @GetMapping("/{shortCode}")
     public UrlDto getUrl(@PathVariable String shortCode) {
         return urlService.originalUrl(shortCode);
+    }
+
+    @ExceptionHandler(ShortCodeNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleNotFound() {
+        return new ResponseEntity<>(Map.of("error", "Url with given shortcode not found") ,HttpStatus.NOT_FOUND);
     }
 }
