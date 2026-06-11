@@ -66,4 +66,18 @@ public class UrlService {
 
         urlRepository.delete(longUrl);
     }
+
+    public UrlDto updateUrl(String shortCode, String longUrl) {
+        var url = urlRepository.findByShortCode(shortCode).orElse(null);
+        if (url == null) {
+            throw new ShortCodeNotFoundException();
+        }
+
+        url.setUrl(longUrl);
+        url.setUpdatedAt(LocalDate.now());
+
+        urlRepository.save(url);
+
+        return urlMapper.toUrlDto(url);
+    }
 }

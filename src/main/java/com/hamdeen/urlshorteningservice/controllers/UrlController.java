@@ -40,6 +40,13 @@ public class UrlController {
         return ResponseEntity.noContent().build();
     }
 
+    @PatchMapping("/{shortCode}")
+    public ResponseEntity<UrlDto> updateUrl(@PathVariable String shortCode, @RequestBody ShortenUrlRequest request) {
+        var urlDto = urlService.updateUrl(shortCode, request.getUrl());
+
+        return ResponseEntity.ok(urlDto);
+    }
+
     @ExceptionHandler(ShortCodeNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleNotFound() {
         return new ResponseEntity<>(Map.of("error", "short Url was not found") ,HttpStatus.NOT_FOUND);
