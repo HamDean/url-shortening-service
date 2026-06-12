@@ -54,6 +54,8 @@ public class UrlService {
         if (longUrl == null) {
             throw new ShortCodeNotFoundException();
         }
+        longUrl.setAccessCount(longUrl.getAccessCount() + 1);
+        urlRepository.save(longUrl);
 
         return urlMapper.toUrlDto(longUrl);
     }
