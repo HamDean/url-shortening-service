@@ -29,5 +29,6 @@ public class Url {
     @Column(name = "updated_at")
     private LocalDate updatedAt;
 
-
+    @Column(name = "access_count")
+    private Integer accessCount;
 }
