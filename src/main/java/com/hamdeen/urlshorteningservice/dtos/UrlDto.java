@@ -11,4 +11,5 @@ public class UrlDto {
     private String shortCode;
     private LocalDate createdAt;
     private LocalDate updatedAt;
+    private Integer accessCount;
 }
